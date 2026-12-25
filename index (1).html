@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lộ trình học Cloud để đi làm</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef4f8;--card:#fff;--ink:#102a43;--mute:#52667a;--line:#1769aa;--soft:#d9e8f3}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1b29;--card:#132638;--ink:#e6f0f8;--mute:#9fb4c7;--line:#67b7ee;--soft:#1e3a52}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:3rem 1.25rem}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.15;margin:0 0 1rem;font-weight:800}
+h2{font-size:1.25rem;line-height:1.35;margin:0 0 .25rem}
+p{margin:.6rem 0}
+.when{color:var(--line);font-weight:600;margin:0}
+ol.route{list-style:none;margin:2.5rem 0;padding:0 0 0 2.5rem;border-left:4px solid var(--line)}
+ol.route>li{position:relative;background:var(--card);border-radius:4px 16px 16px 4px;padding:1.25rem;margin-bottom:1.5rem}
+ol.route>li::before{content:attr(data-n);position:absolute;left:calc(-2.5rem - 1.1rem);top:1.2rem;width:2rem;height:2rem;border-radius:50%;background:var(--line);color:var(--bg);font-weight:800;text-align:center;line-height:2rem}
+ul{padding-left:1.2rem}
+.out{background:var(--soft);border-radius:8px;padding:.7rem .9rem}
+a{color:var(--line)}
+</style>
+</head>
+<body>
+<main>
+<h1>Lộ trình học Cloud để đi làm</h1>
+<p>Dành cho người mới, học khoảng 10–15 giờ mỗi tuần trong 8–10 tháng, nhắm tới vị trí Cloud Engineer hoặc Cloud Support mức fresher/junior.</p>
+<p>Học sâu một nhà cung cấp trước. Lộ trình chọn AWS vì phổ biến; nếu công ty bạn nhắm tới dùng Azure hoặc Google Cloud thì đổi, vì khái niệm nền tảng tương tự nhau.</p>
+
+<ol class="route">
+<li data-n="1">
+<p class="when">Tháng 1–2</p><h2>Nền tảng</h2>
+<ul>
+<li><b>Linux:</b> dòng lệnh, phân quyền, tiến trình, systemd, SSH, đọc log.</li>
+<li><b>Mạng:</b> IP, subnet/CIDR, DNS, HTTP/HTTPS, TLS, tường lửa, NAT, cân bằng tải.</li>
+<li><b>Git và lập trình:</b> Git cơ bản, Bash, Python đủ để tự động hóa.</li>
+</ul>
+<p class="out"><b>Sản phẩm:</b> tự cài web server Nginx trên máy ảo Linux, viết script sao lưu, đưa mã lên GitHub.</p>
+</li>
+<li data-n="2">
+<p class="when">Tháng 3–4</p><h2>Cloud cơ bản</h2>
+<ul>
+<li><b>Bảo mật:</b> IAM user, role, policy, quyền tối thiểu, MFA.</li>
+<li><b>Tính toán và mạng:</b> EC2, VPC, security group, load balancer, auto scaling.</li>
+<li><b>Dữ liệu:</b> S3, EBS, RDS.</li>
+<li><b>Vận hành:</b> CloudWatch, Route 53, quản lý chi phí.</li>
+</ul>
+<p>Khi mở tài khoản: bật MFA, đặt cảnh báo ngân sách và xóa tài nguyên sau mỗi buổi thực hành để tránh bị tính phí.</p>
+<p class="out"><b>Sản phẩm:</b> website hai tầng trong VPC tự thiết kế, kèm sơ đồ kiến trúc.<br><b>Chứng chỉ (tùy chọn):</b> AWS Certified Cloud Practitioner.</p>
+</li>
+<li data-n="3">
+<p class="when">Tháng 5–6</p><h2>Kiến trúc và chứng chỉ chính</h2>
+<ul>
+<li>Tính sẵn sàng cao: nhiều Availability Zone, sao lưu, phục hồi sau sự cố.</li>
+<li>Serverless: Lambda, API Gateway, DynamoDB, SQS.</li>
+<li>Cân nhắc chi phí, hiệu năng, độ tin cậy theo AWS Well-Architected Framework.</li>
+</ul>
+<p class="out"><b>Chứng chỉ nên lấy:</b> AWS Certified Solutions Architect – Associate. Xem mã đề hiện hành trên trang chính thức trước khi mua tài liệu.<br><b>Sản phẩm:</b> ứng dụng serverless nhỏ, ví dụ dịch vụ rút gọn link.</p>
+</li>
+<li data-n="4">
+<p class="when">Tháng 7–8</p><h2>Công cụ DevOps</h2>
+<ul>
+<li><b>Hạ tầng dạng mã:</b> Terraform.</li>
+<li><b>Container:</b> Docker, ECS, Kubernetes cơ bản.</li>
+<li><b>CI/CD:</b> GitHub Actions.</li>
+<li><b>Giám sát:</b> log, metric, cảnh báo, Prometheus, Grafana.</li>
+</ul>
+<p class="out"><b>Sản phẩm:</b> dựng lại dự án giai đoạn 2 bằng Terraform, đóng gói bằng Docker, tự động triển khai khi đẩy mã.</p>
+</li>
+<li data-n="5">
+<p class="when">Tháng 9–10</p><h2>Xin việc</h2>
+<ul>
+<li>Chọn 2–3 dự án tốt nhất, viết README nêu vấn đề, sơ đồ, lý do chọn giải pháp và chi phí.</li>
+<li>Ứng tuyển Cloud Support, Cloud Engineer, DevOps Intern/Junior, System Administrator.</li>
+<li>Luyện tình huống, ví dụ: website không truy cập được thì kiểm tra từ đâu?</li>
+<li>Đọc và ghi chép bằng tiếng Anh mỗi ngày.</li>
+</ul>
+<p class="out">Có chứng chỉ Associate và hai dự án là có thể bắt đầu ứng tuyển.</p>
+</li>
+</ol>
+
+<h2>Tài nguyên và nhịp học</h2>
+<ul>
+<li><a href="https://skillbuilder.aws">AWS Skill Builder</a> và <a href="https://docs.aws.amazon.com">tài liệu AWS</a></li>
+<li><a href="https://roadmap.sh/aws">roadmap.sh/aws</a> và <a href="https://roadmap.sh/devops">roadmap.sh/devops</a></li>
+<li>Tài liệu chính thức của Terraform, Docker, Kubernetes</li>
+</ul>
+<p>Mỗi tuần dành khoảng 30% cho lý thuyết, 70% cho thực hành. Cuối mỗi giai đoạn, thử dựng lại dự án mà không nhìn hướng dẫn.</p>
+</main>
+</body>
+</html>
