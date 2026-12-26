@@ -21,6 +21,9 @@ ol.route>li::before{content:attr(data-n);position:absolute;left:calc(-2.5rem - 1
 ul{padding-left:1.2rem}
 .out{background:var(--soft);border-radius:8px;padding:.7rem .9rem}
 a{color:var(--line)}
+h3{font-size:1rem;margin:1.1rem 0 0}
+table{border-collapse:collapse;font-size:.85rem;min-width:36rem}
+th,td{border:1px solid var(--soft);padding:.4rem .55rem;text-align:left;background:var(--card)}
 </style>
 </head>
 <body>
@@ -29,58 +32,79 @@ a{color:var(--line)}
 <p>Dành cho người mới, học khoảng 10–15 giờ mỗi tuần trong 8–10 tháng, nhắm tới vị trí Cloud Engineer hoặc Cloud Support mức fresher/junior.</p>
 <p>Học sâu một nhà cung cấp trước. Lộ trình chọn AWS vì phổ biến; nếu công ty bạn nhắm tới dùng Azure hoặc Google Cloud thì đổi, vì khái niệm nền tảng tương tự nhau.</p>
 
+<h2>Cloud gồm những gì</h2>
+<p>Cloud là thuê máy chủ, lưu trữ, mạng và phần mềm qua internet, dùng bao nhiêu trả bấy nhiêu. Có ba mô hình: IaaS (thuê hạ tầng), PaaS (thuê nền tảng để chạy mã), SaaS (dùng phần mềm sẵn).</p>
+<div style="overflow-x:auto"><table>
+<tr><th>Nhóm</th><th>AWS</th><th>Azure</th><th>Google Cloud</th><th>Dùng để</th></tr>
+<tr><td>Máy ảo</td><td>EC2</td><td>Virtual Machines</td><td>Compute Engine</td><td>Chạy máy chủ</td></tr>
+<tr><td>Serverless</td><td>Lambda</td><td>Functions</td><td>Cloud Run functions</td><td>Chạy mã không quản máy chủ</td></tr>
+<tr><td>Container</td><td>ECS, EKS</td><td>Container Apps, AKS</td><td>Cloud Run, GKE</td><td>Chạy ứng dụng đóng gói</td></tr>
+<tr><td>Lưu file</td><td>S3</td><td>Blob Storage</td><td>Cloud Storage</td><td>Ảnh, sao lưu, web tĩnh</td></tr>
+<tr><td>Ổ đĩa</td><td>EBS</td><td>Managed Disks</td><td>Persistent Disk</td><td>Ổ cho máy ảo</td></tr>
+<tr><td>CSDL quan hệ</td><td>RDS</td><td>Azure SQL</td><td>Cloud SQL</td><td>Dữ liệu dạng bảng</td></tr>
+<tr><td>NoSQL</td><td>DynamoDB</td><td>Cosmos DB</td><td>Firestore</td><td>Dữ liệu khóa–giá trị, tài liệu</td></tr>
+<tr><td>Mạng</td><td>VPC</td><td>Virtual Network</td><td>VPC</td><td>Mạng riêng</td></tr>
+<tr><td>Phân quyền</td><td>IAM</td><td>Entra ID, RBAC</td><td>Cloud IAM</td><td>Ai được làm gì</td></tr>
+<tr><td>Giám sát</td><td>CloudWatch</td><td>Azure Monitor</td><td>Cloud Monitoring</td><td>Log, cảnh báo</td></tr>
+</table></div>
 <ol class="route">
 <li data-n="1">
 <p class="when">Tháng 1–2</p><h2>Nền tảng</h2>
-<ul>
-<li><b>Linux:</b> dòng lệnh, phân quyền, tiến trình, systemd, SSH, đọc log.</li>
-<li><b>Mạng:</b> IP, subnet/CIDR, DNS, HTTP/HTTPS, TLS, tường lửa, NAT, cân bằng tải.</li>
-<li><b>Git và lập trình:</b> Git cơ bản, Bash, Python đủ để tự động hóa.</li>
-</ul>
-<p class="out"><b>Sản phẩm:</b> tự cài web server Nginx trên máy ảo Linux, viết script sao lưu, đưa mã lên GitHub.</p>
+<h3>Tuần 1–3: Linux</h3>
+<p><b>Học:</b> ls, cd, grep, chmod, chown, ps, systemctl, journalctl, SSH key.<br><b>Thực hành:</b> Cài Ubuntu trên máy ảo, tạo user, cấm đăng nhập SSH bằng mật khẩu.</p>
+<h3>Tuần 4–6: Mạng</h3>
+<p><b>Học:</b> IP, CIDR, cổng, DNS, HTTP status, TLS, NAT.<br><b>Thực hành:</b> Chia một dải /16 thành 4 subnet; dùng ping, dig, curl, ss để tìm lỗi.</p>
+<h3>Tuần 7–8: Git, Bash, Python</h3>
+<p><b>Học:</b> commit, branch, pull request; vòng lặp, hàm, đọc file, gọi API.<br><b>Thực hành:</b> Viết script sao lưu chạy bằng cron, đưa lên GitHub.</p>
+<p class="out"><b>Được chuyển bước khi:</b> tự dựng Nginx và giải thích được điều gì xảy ra khi gõ một địa chỉ web.</p>
 </li>
 <li data-n="2">
-<p class="when">Tháng 3–4</p><h2>Cloud cơ bản</h2>
-<ul>
-<li><b>Bảo mật:</b> IAM user, role, policy, quyền tối thiểu, MFA.</li>
-<li><b>Tính toán và mạng:</b> EC2, VPC, security group, load balancer, auto scaling.</li>
-<li><b>Dữ liệu:</b> S3, EBS, RDS.</li>
-<li><b>Vận hành:</b> CloudWatch, Route 53, quản lý chi phí.</li>
-</ul>
-<p>Khi mở tài khoản: bật MFA, đặt cảnh báo ngân sách và xóa tài nguyên sau mỗi buổi thực hành để tránh bị tính phí.</p>
-<p class="out"><b>Sản phẩm:</b> website hai tầng trong VPC tự thiết kế, kèm sơ đồ kiến trúc.<br><b>Chứng chỉ (tùy chọn):</b> AWS Certified Cloud Practitioner.</p>
+<p class="when">Tháng 3–4</p><h2>Dịch vụ cốt lõi của AWS</h2>
+<h3>Tuần 9–10: Tài khoản và IAM</h3>
+<p><b>Học:</b> user, group, role, policy, MFA.<br><b>Thực hành:</b> Bật MFA, đặt cảnh báo ngân sách, tạo role cho EC2 đọc một bucket.</p>
+<h3>Tuần 11–12: EC2 và VPC</h3>
+<p><b>Học:</b> instance, AMI, subnet, route table, internet gateway, NAT gateway, security group.<br><b>Thực hành:</b> Tự tạo VPC có subnet public và private. NAT gateway tính phí theo giờ, làm xong phải xóa.</p>
+<h3>Tuần 13–14: S3 và RDS</h3>
+<p><b>Học:</b> storage class, versioning, bucket policy, snapshot.<br><b>Thực hành:</b> Lưu web tĩnh trên S3; tạo RDS trong subnet private rồi thử khôi phục snapshot.</p>
+<h3>Tuần 15–16: Cân bằng tải và DNS</h3>
+<p><b>Học:</b> ALB, target group, Auto Scaling, Route 53.<br><b>Thực hành:</b> Chạy web trên 2 máy, tắt một máy và quan sát hệ thống tự bù.</p>
+<p class="out"><b>Được chuyển bước khi:</b> dựng được web hai tầng từ đầu và vẽ được sơ đồ kiến trúc.</p>
 </li>
 <li data-n="3">
-<p class="when">Tháng 5–6</p><h2>Kiến trúc và chứng chỉ chính</h2>
-<ul>
-<li>Tính sẵn sàng cao: nhiều Availability Zone, sao lưu, phục hồi sau sự cố.</li>
-<li>Serverless: Lambda, API Gateway, DynamoDB, SQS.</li>
-<li>Cân nhắc chi phí, hiệu năng, độ tin cậy theo AWS Well-Architected Framework.</li>
-</ul>
-<p class="out"><b>Chứng chỉ nên lấy:</b> AWS Certified Solutions Architect – Associate. Xem mã đề hiện hành trên trang chính thức trước khi mua tài liệu.<br><b>Sản phẩm:</b> ứng dụng serverless nhỏ, ví dụ dịch vụ rút gọn link.</p>
+<p class="when">Tháng 5–6</p><h2>Kiến trúc và chứng chỉ</h2>
+<h3>Tuần 17–20: Thiết kế</h3>
+<p><b>Học:</b> Multi-AZ, sao lưu, RTO/RPO, CloudFront, KMS, Well-Architected.<br><b>Thực hành:</b> Cải tiến web hai tầng để chịu được mất một Availability Zone.</p>
+<h3>Tuần 21–22: Serverless</h3>
+<p><b>Học:</b> Lambda, API Gateway, DynamoDB, SQS.<br><b>Thực hành:</b> Làm dịch vụ rút gọn link.</p>
+<h3>Tuần 23–24: Ôn thi</h3>
+<p><b>Học:</b> Solutions Architect – Associate, theo đề cương hiện hành.<br><b>Thực hành:</b> Làm đề thử, ghi lại vì sao sai từng câu.</p>
+<p class="out"><b>Được chuyển bước khi:</b> đạt ổn định khoảng 80% đề thử mới.</p>
 </li>
 <li data-n="4">
-<p class="when">Tháng 7–8</p><h2>Công cụ DevOps</h2>
-<ul>
-<li><b>Hạ tầng dạng mã:</b> Terraform.</li>
-<li><b>Container:</b> Docker, ECS, Kubernetes cơ bản.</li>
-<li><b>CI/CD:</b> GitHub Actions.</li>
-<li><b>Giám sát:</b> log, metric, cảnh báo, Prometheus, Grafana.</li>
-</ul>
-<p class="out"><b>Sản phẩm:</b> dựng lại dự án giai đoạn 2 bằng Terraform, đóng gói bằng Docker, tự động triển khai khi đẩy mã.</p>
+<p class="when">Tháng 7–8</p><h2>Tự động hóa và vận hành</h2>
+<h3>Tuần 25–27: Terraform</h3>
+<p><b>Học:</b> provider, resource, variable, state, module.<br><b>Thực hành:</b> Dựng lại web hai tầng bằng mã; xóa và tạo lại được.</p>
+<h3>Tuần 28–30: Container và CI/CD</h3>
+<p><b>Học:</b> Dockerfile, image, ECR, ECS, GitHub Actions.<br><b>Thực hành:</b> Đẩy mã là tự kiểm thử và triển khai; tập quay về bản cũ.</p>
+<h3>Tuần 31–32: Vận hành</h3>
+<p><b>Học:</b> metric, log, alarm, CloudTrail, quy trình xử lý sự cố, chi phí.<br><b>Thực hành:</b> Cố ý gây lỗi (tắt dịch vụ, chặn cổng, đầy ổ đĩa), tìm nguyên nhân và viết báo cáo.</p>
+<p class="out"><b>Được chuyển bước khi:</b> nhận cảnh báo, tìm ra lỗi và khôi phục được mà không cần hướng dẫn.</p>
 </li>
 <li data-n="5">
-<p class="when">Tháng 9–10</p><h2>Xin việc</h2>
-<ul>
-<li>Chọn 2–3 dự án tốt nhất, viết README nêu vấn đề, sơ đồ, lý do chọn giải pháp và chi phí.</li>
-<li>Ứng tuyển Cloud Support, Cloud Engineer, DevOps Intern/Junior, System Administrator.</li>
-<li>Luyện tình huống, ví dụ: website không truy cập được thì kiểm tra từ đâu?</li>
-<li>Đọc và ghi chép bằng tiếng Anh mỗi ngày.</li>
-</ul>
-<p class="out">Có chứng chỉ Associate và hai dự án là có thể bắt đầu ứng tuyển.</p>
+<p class="when">Tháng 9–10</p><h2>Thực tập và xin việc</h2>
+<h3>Hồ sơ</h3>
+<p><b>Học:</b> viết README, giải thích lựa chọn và chi phí.<br><b>Thực hành:</b> Hoàn thiện 3 dự án: web hai tầng, serverless, pipeline tự động.</p>
+<h3>Ứng tuyển</h3>
+<p><b>Học:</b> Cloud Support, Cloud Intern, Junior Cloud hoặc DevOps.<br><b>Thực hành:</b> Gửi hồ sơ hằng tuần, phỏng vấn thử, ôn lại câu trả lời còn yếu.</p>
+<p class="out"><b>Được chuyển bước khi:</b> trình bày được mỗi dự án trong 5 phút.</p>
 </li>
 </ol>
-
+<h2>Rèn luyện mỗi tuần</h2>
+<ul>
+<li>3 buổi thực hành, 2 buổi lý thuyết, 1 buổi dựng lại bài cũ không nhìn hướng dẫn.</li>
+<li>Ghi nhật ký lỗi: hiện tượng, nguyên nhân, cách sửa.</li>
+<li>Đọc một trang tài liệu chính thức bằng tiếng Anh mỗi ngày.</li>
+</ul>
 <h2>Tài nguyên và nhịp học</h2>
 <ul>
 <li><a href="https://skillbuilder.aws">AWS Skill Builder</a> và <a href="https://docs.aws.amazon.com">tài liệu AWS</a></li>
